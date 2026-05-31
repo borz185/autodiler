@@ -1,0 +1,348 @@
+<%= render "shared/header" %>
+
+<section class="py-12 bg-white min-h-screen">
+  <div class="container mx-auto px-4">
+    <%# Динамическая кнопка "Назад" %>
+    <% back_path = request.referer&.include?('/order') ? order_path : cars_path %>
+    <% back_text = request.referer&.include?('/order') ? 'Вернуться к авто под заказ' : 'Вернуться в каталог' %>
+
+    <%= link_to back_path, class: "inline-flex items-center text-gray-600 hover:text-mercedes-gold mb-8 transition-colors font-medium group" do %>
+      <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i> 
+      <%= back_text %>
+    <% end %>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Фото галерея детальной страницы -->
+      <div class="relative rounded-2xl overflow-hidden shadow-xl bg-gray-100" data-car-gallery>
+        <div class="flex transition-transform duration-500" data-gallery-track>
+          <% if @car.images.attached? %>
+            <% @car.images.each do |img| %>
+              <div class="w-full flex-shrink-0">
+                <img src="<%= url_for(img) %>" alt="<%= @car.model %>" class="w-full h-[400px] md:h-[500px] object-cover">
+              </div>
+            <% end %>
+          <% else %>
+            <div class="w-full flex-shrink-0">
+              <img src="https://via.placeholder.com/800x600?text=Mercedes" alt="<%= @car.model %>" class="w-full h-[400px] md:h-[500px] object-cover">
+            </div>
+          <% end %>
+        </div>
+        
+        <button data-gallery-prev class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity shadow-lg hover:bg-mercedes-gold z-10">
+          <i class="fas fa-chevron-left text-lg"></i>
+        </button>
+        <button data-gallery-next class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity shadow-lg hover:bg-mercedes-gold z-10">
+          <i class="fas fa-chevron-right text-lg"></i>
+        </button>
+        
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" data-gallery-dots></div>
+      </div>
+
+      <!-- Информация -->
+      <div class="flex flex-col justify-center">
+        <div class="flex items-center gap-4 mb-4 flex-wrap">
+          
+          <!-- Инфо о доставке только для "под заказ" -->
+          <% if @car.availability == 'под_заказ' %>
+            <span class="text-mercedes-gold font-medium text-sm flex items-center">
+              <i class="fas fa-shipping-fast mr-1"></i> Доставка: 14-21 день
+            </span>
+          <% end %>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-2 text-mercedes-black">
+          <%= @car.brand %> <%= @car.model %>
+        </h1>
+        <span class="text-gray-500"><%= @car.year %> г. выпуска</span>
+        <p class="text-xl text-gray-600 mb-6"><%= @car.body_type.titleize %> • Цвет: <%= @car.color %></p>
+
+        <!-- Цена -->
+        <div class="bg-mercedes-light-gray rounded-xl p-6 mb-8 border border-gray-200">
+          <p class="text-sm text-gray-500 mb-1 uppercase tracking-wide">Стоимость</p>
+          <% if @car.discount_price.present? %>
+            <span class="text-gray-400 line-through text-lg mr-3"><%= number_to_currency(@car.price, unit: '₽', separator: ' ', delimiter: ' ', precision: 0) %></span>
+            <p class="text-4xl font-bold text-mercedes-gold">
+              <%= number_to_currency(@car.discount_price, unit: '₽', separator: ' ', delimiter: ' ', precision: 0) %>
+            </p>
+            <span class="inline-block bg-red-100 text-red-600 text-sm font-bold px-3 py-1 rounded mt-2">
+              Ваша выгода: <%= number_to_currency(@car.price - @car.discount_price, unit: '₽', separator: ' ', delimiter: ' ', precision: 0) %>
+            </span>
+          <% else %>
+            <p class="text-4xl font-bold text-mercedes-black">
+              <%= number_to_currency(@car.price, unit: '₽', separator: ' ', delimiter: ' ', precision: 0) %>
+            </p>
+          <% end %>
+        </div>
+
+        <!-- Характеристики -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors">
+            <i class="fas fa-tachometer-alt text-mercedes-gold mr-3 text-xl"></i>
+            <div>
+              <p class="text-xs text-gray-500">Мощность</p>
+              <p class="font-bold text-lg"><%= @car.horsepower %> л.с.</p>
+            </div>
+          </div>
+          <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors">
+            <i class="fas fa-gas-pump text-mercedes-gold mr-3 text-xl"></i>
+            <div>
+              <p class="text-xs text-gray-500">Двигатель</p>
+              <p class="font-bold text-lg"><%= @car.engine_volume %> л <%= @car.fuel_type %></p>
+            </div>
+          </div>
+          <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors">
+            <i class="fas fa-cog text-mercedes-gold mr-3 text-xl"></i>
+            <div>
+              <p class="text-xs text-gray-500">Коробка</p>
+              <p class="font-bold text-lg"><%= @car.transmission %></p>
+            </div>
+          </div>
+          <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors">
+            <i class="fas fa-road text-mercedes-gold mr-3 text-xl"></i>
+            <div>
+              <p class="text-xs text-gray-500">Привод</p>
+              <p class="font-bold text-lg"><%= @car.drive_type %></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Описание -->
+        <p class="text-gray-600 mb-8 leading-relaxed text-lg"><%= @car.description %></p>
+
+        <!-- Кнопки действий -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+          <% if @car.availability == 'в_наличии' %>
+            <!-- Кнопка КУПИТЬ -->
+            <button onclick="openModal('buy', '<%= @car.id %>', '<%= @car.brand %> <%= @car.model %> <%= @car.year %> г.')" 
+                    class="flex-1 bg-mercedes-gold text-black font-bold py-4 rounded-lg hover:bg-yellow-600 transition-colors shadow-lg flex items-center justify-center">
+              <i class="fas fa-shopping-cart mr-2"></i> КУПИТЬ
+            </button>
+            
+            <!-- Кнопка Trade-in (только для авто в наличии) -->
+            <button onclick="openModal('trade_in', '<%= @car.id %>', '<%= @car.brand %> <%= @car.model %> <%= @car.year %> г.')" 
+                    class="flex-1 border-2 border-mercedes-black text-mercedes-black font-bold py-4 rounded-lg hover:bg-mercedes-black hover:text-white transition-colors flex items-center justify-center">
+              <i class="fas fa-exchange-alt mr-2"></i> TRADE-IN
+            </button>
+            
+            <!-- Кнопка Кредит (только для авто в наличии) -->
+            <button onclick="openModal('credit', '<%= @car.id %>', '<%= @car.brand %> <%= @car.model %> <%= @car.year %> г.')" 
+                    class="flex-1 border-2 border-mercedes-gold text-mercedes-gold font-bold py-4 rounded-lg hover:bg-mercedes-gold hover:text-black transition-colors flex items-center justify-center">
+              <i class="fas fa-percent mr-2"></i> В КРЕДИТ
+            </button>
+            
+          <% else %>
+            <!-- Для авто под заказ - только кнопка ЗАКАЗАТЬ -->
+            <button onclick="openModal('order', '<%= @car.id %>', '<%= @car.brand %> <%= @car.model %> <%= @car.year %> г.')" 
+                    class="w-full bg-mercedes-black text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-lg border border-gray-600 flex items-center justify-center">
+              <i class="fas fa-truck mr-2"></i> ЗАКАЗАТЬ АВТО
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Модальные окна -->
+<div id="requestModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+  <div class="bg-white rounded-xl max-w-md w-full p-6 relative animate-fade-in shadow-2xl">
+    <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-400 hover:text-black text-2xl w-8 h-8 flex items-center justify-center transition-colors">&times;</button>
+    
+    <div class="text-center mb-4">
+      <div id="modalIcon" class="w-12 h-12 bg-mercedes-gold/20 rounded-full flex items-center justify-center text-mercedes-gold text-2xl mx-auto mb-3">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+      <h3 id="modalTitle" class="text-xl font-bold text-mercedes-black">Оформить заявку</h3>
+    </div>
+    
+    <form id="requestForm" class="space-y-3">
+      <!-- Скрытые поля -->
+      <input type="hidden" id="request_type_field" name="request[request_type]" value="">
+      <input type="hidden" id="car_id_field" name="request[car_id]" value="">
+      <input type="hidden" id="purchase_intent_field" name="request[purchase_intent]" value="">
+      
+      <!-- Модель авто (read-only) -->
+      <div>
+        <label class="block text-xs font-medium text-gray-700 mb-1">Автомобиль</label>
+        <input type="text" id="car_model_display" readonly 
+               class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600 cursor-not-allowed">
+      </div>
+      
+      <!-- Имя и Телефон в одну строку -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-700 mb-1">Имя *</label>
+          <input type="text" id="name_field" name="request[name]" required 
+                 placeholder="Иван"
+                 class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
+        </div>
+        
+        <div>
+          <label class="block text-xs font-medium text-gray-700 mb-1">Телефон *</label>
+          <input type="tel" id="phone_field" name="request[phone]" required 
+                 placeholder="+7..."
+                 class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
+        </div>
+      </div>
+      
+      <!-- Email -->
+      <div>
+        <label class="block text-xs font-medium text-gray-700 mb-1">Email</label>
+        <input type="email" id="email_field" name="request[email]" 
+               placeholder="example@mail.ru"
+               class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
+      </div>
+      
+      <!-- Комментарий -->
+      <div>
+        <label class="block text-xs font-medium text-gray-700 mb-1">Комментарий</label>
+        <textarea id="message_field" name="request[message]" rows="2" 
+                  placeholder="Пожелания..."
+                  class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm resize-none"></textarea>
+      </div>
+      
+      <button type="submit" class="w-full bg-mercedes-gold text-black font-bold py-3 rounded-lg hover:bg-yellow-600 transition-colors shadow-lg text-sm">
+        ОТПРАВИТЬ ЗАЯВКУ
+      </button>
+    </form>
+    
+    <p class="text-xs text-gray-400 text-center mt-3">
+      Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных
+    </p>
+  </div>
+</div>
+
+<script>
+  const modalConfig = {
+    'buy': { 
+      title: 'Покупка автомобиля', 
+      icon: 'fa-shopping-cart',
+      type: 'purchase',
+      intent: 'buy'
+    },
+    'order': { 
+      title: 'Заказ автомобиля', 
+      icon: 'fa-truck',
+      type: 'purchase',
+      intent: 'order'
+    },
+    'trade_in': { 
+      title: 'Trade-in', 
+      icon: 'fa-exchange-alt',
+      type: 'purchase',
+      intent: 'trade_in'
+    },
+    'credit': { 
+      title: 'Оформление кредита', 
+      icon: 'fa-percent',
+      type: 'purchase',
+      intent: 'credit'
+    }
+  };
+
+  function openModal(type, carId, carModel) {
+    const modal = document.getElementById('requestModal');
+    const config = modalConfig[type];
+    
+    if (!config) {
+      console.error('Modal config not found for type:', type);
+      return;
+    }
+    
+    // Устанавливаем данные
+    document.getElementById('request_type_field').value = config.type;
+    document.getElementById('car_id_field').value = carId;
+    document.getElementById('purchase_intent_field').value = config.intent;
+    document.getElementById('car_model_display').value = carModel;
+    
+    // Устанавливаем заголовок и иконку
+    document.getElementById('modalTitle').textContent = config.title;
+    document.getElementById('modalIcon').innerHTML = `<i class="fas ${config.icon}"></i>`;
+    
+    // Очищаем форму
+    document.getElementById('name_field').value = '';
+    document.getElementById('phone_field').value = '';
+    document.getElementById('email_field').value = '';
+    document.getElementById('message_field').value = '';
+    
+    // Показываем модалку
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal() {
+    document.getElementById('requestModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  
+  document.getElementById('requestModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+  
+  document.getElementById('requestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const requestData = {
+      request: {
+        request_type: document.getElementById('request_type_field').value,
+        car_id: document.getElementById('car_id_field').value,
+        purchase_intent: document.getElementById('purchase_intent_field').value,
+        name: document.getElementById('name_field').value,
+        phone: document.getElementById('phone_field').value,
+        email: document.getElementById('email_field').value,
+        message: document.getElementById('message_field').value
+      }
+    };
+    
+    if (!requestData.request.request_type) {
+      alert('❌ Ошибка: не указан тип заявки');
+      return;
+    }
+    if (!requestData.request.name) {
+      alert('❌ Ошибка: введите имя');
+      return;
+    }
+    if (!requestData.request.phone) {
+      alert('❌ Ошибка: введите телефон');
+      return;
+    }
+    
+    fetch('/requests', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify(requestData)
+    })
+    .then(response => response.json())
+    .then(result => {
+      if (result.success) {
+        alert('✅ ' + result.message);
+        closeModal();
+      } else {
+        alert('❌ Ошибка: ' + (result.errors ? result.errors.join(', ') : 'Неизвестная ошибка'));
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('❌ Произошла ошибка при отправке заявки');
+    });
+  });
+</script>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+</style>
+
+<%= render "shared/footer" %>

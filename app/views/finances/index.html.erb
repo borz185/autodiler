@@ -1,0 +1,358 @@
+<%= render "shared/header" %>
+
+<section class="py-16 bg-mercedes-light-gray min-h-screen">
+  <div class="container mx-auto px-4 max-w-6xl">
+    
+    <!-- Заголовок страницы -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-serif font-bold text-mercedes-black mb-4">
+        TRADE-IN & КРЕДИТОВАНИЕ
+      </h1>
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+        Выгодные условия обмена вашего текущего автомобиля и специальные программы финансирования нового Mercedes-Benz. 
+        Одобрение за 1 час, минимальный пакет документов, прозрачные условия.
+      </p>
+    </div>
+
+    <!-- Две колонки: Trade-In и Кредит -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+      
+      <!-- Блок TRADE-IN -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200 flex flex-col h-full">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-mercedes-gold/20 rounded-full flex items-center justify-center text-mercedes-gold text-xl mr-4">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-mercedes-black">TRADE-IN</h2>
+        </div>
+        
+        <p class="text-gray-600 mb-6 flex-grow">
+          Обменяйте свой автомобиль на новый Mercedes-Benz с максимальной выгодой. 
+          Мы проводим бесплатную диагностику, оцениваем рыночную стоимость и зачитываем сумму в счет нового авто.
+        </p>
+
+        <div class="space-y-4 mb-6">
+          <h4 class="font-bold text-gray-800 border-b border-gray-200 pb-2">Какие авто принимаем:</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Любые марки и года выпуска (от 2005 г.)</li>
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Состояние: на ходу, после ДТП, с неисправностями</li>
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Кредитные и лизинговые автомобили</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mt-auto">
+          <p class="text-sm font-medium text-gray-700"><i class="fas fa-file-alt text-mercedes-gold mr-2"></i>Нужен ПТС и паспорт собственника</p>
+        </div>
+      </div>
+
+      <!-- Блок КРЕДИТ -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200 flex flex-col h-full">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-mercedes-gold/20 rounded-full flex items-center justify-center text-mercedes-gold text-xl mr-4">
+            <i class="fas fa-percent"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-mercedes-black">АВТОКРЕДИТ</h2>
+        </div>
+
+        <p class="text-gray-600 mb-6 flex-grow">
+          Специальные программы от банков-партнеров с субсидированной ставкой. 
+          Возможность досрочного погашения без комиссий.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">0.01%</p>
+            <p class="text-xs text-gray-500 mt-1">Ставка от</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">10%</p>
+            <p class="text-xs text-gray-500 mt-1">Взнос от</p>
+          </div>
+        </div>
+
+        <div class="mt-auto">
+          <p class="text-sm font-medium text-gray-700 mb-3"><i class="fas fa-building-columns text-mercedes-gold mr-2"></i>Банки-партнеры:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-700">Т-Банк</span>
+            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-700">Сбербанк</span>
+            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-700">ВТБ</span>
+            <span class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-700">Альфа</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- КАЛЬКУЛЯТОР КРЕДИТА (НОВЫЙ БЛОК)           -->
+    <!-- ========================================== -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-200 mb-16">
+      <h3 class="text-2xl font-bold text-center mb-8 text-mercedes-black">
+        <i class="fas fa-calculator text-mercedes-gold mr-2"></i> КРЕДИТНЫЙ КАЛЬКУЛЯТОР
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Левая часть: Ползунки -->
+        <div class="space-y-8">
+          <!-- Сумма кредита -->
+          <div>
+            <div class="flex justify-between mb-2">
+              <label class="font-medium text-gray-700">Сумма кредита</label>
+              <span id="amount-display" class="font-bold text-mercedes-black text-lg">3 000 000 ₽</span>
+            </div>
+            <input type="range" id="amount-range" min="500000" max="15000000" step="100000" value="3000000"
+                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-mercedes-gold">
+            <div class="flex justify-between text-xs text-gray-400 mt-1">
+              <span>500 000 ₽</span>
+              <span>15 000 000 ₽</span>
+            </div>
+          </div>
+
+          <!-- Срок кредита -->
+          <div>
+            <div class="flex justify-between mb-2">
+              <label class="font-medium text-gray-700">Срок кредита</label>
+              <span id="term-display" class="font-bold text-mercedes-black text-lg">60 мес.</span>
+            </div>
+            <input type="range" id="term-range" min="12" max="84" step="6" value="60"
+                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-mercedes-gold">
+            <div class="flex justify-between text-xs text-gray-400 mt-1">
+              <span>1 год</span>
+              <span>7 лет</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Результат -->
+        <div class="bg-mercedes-light-gray rounded-xl p-8 text-center border border-gray-200">
+          <p class="text-gray-500 mb-2 uppercase text-sm tracking-wide">Ежемесячный платеж</p>
+          <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-4" id="monthly-payment">
+            52 000 ₽
+          </div>
+          <p class="text-sm text-gray-500 mb-6">
+            *Расчет приблизительный. Точную ставку уточняйте у менеджера.
+          </p>
+          <button class="w-full bg-mercedes-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors">
+            ОТПРАВИТЬ ЗАЯВКУ НА КРЕДИТ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Блок -->
+    <div class="bg-mercedes-black rounded-2xl p-8 md:p-12 text-center text-white shadow-2xl">
+      <h3 class="text-2xl md:text-3xl font-serif font-bold mb-4">ГОТОВЫ ВЫБРАТЬ АВТОМОБИЛЬ?</h3>
+      <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
+        Осмотрите доступные модели в нашем шоуруме или закажите индивидуальную комплектацию с доставкой.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <%= link_to cars_path, class: "bg-mercedes-gold text-black font-bold py-4 px-8 rounded-lg hover:bg-yellow-600 transition-colors text-lg flex items-center justify-center" do %>
+          <i class="fas fa-car mr-2"></i> АВТО В НАЛИЧИИ
+        <% end %>
+        <%= link_to order_path, class: "border-2 border-white text-white font-bold py-4 px-8 rounded-lg hover:bg-white hover:text-black transition-colors text-lg flex items-center justify-center" do %>
+          <i class="fas fa-truck mr-2"></i> ЗАКАЗАТЬ АВТО
+        <% end %>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<%= render "shared/footer" %>
+
+<!-- Скрипт для работы калькулятора -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const amountRange = document.getElementById('amount-range');
+    const termRange = document.getElementById('term-range');
+    const amountDisplay = document.getElementById('amount-display');
+    const termDisplay = document.getElementById('term-display');
+    const paymentDisplay = document.getElementById('monthly-payment');
+
+    const rate = 0.01 / 100 / 12; // 0.01% годовых в месяц
+
+    function formatMoney(num) {
+      return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(num);
+    }
+
+    function calculate() {
+      const amount = parseInt(amountRange.value);
+      const term = parseInt(termRange.value);
+      
+      // Обновляем отображение инпутов
+      amountDisplay.textContent = formatMoney(amount);
+      termDisplay.textContent = term + ' мес.';
+
+      // Формула аннуитетного платежа: P = S * (i * (1 + i)^n) / ((1 + i)^n - 1)
+      // Если ставка 0, то просто S / n
+      let monthly = 0;
+      if (rate > 0) {
+        monthly = amount * (rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+      } else {
+        monthly = amount / term;
+      }
+
+      paymentDisplay.textContent = formatMoney(monthly);
+    }
+
+    // Слушатели событий
+    amountRange.addEventListener('input', calculate);
+    termRange.addEventListener('input', calculate);
+
+    // Первоначальный расчет
+    calculate();
+  });
+</script>
+
+<!-- Дополнительные стили для ползунков (чтобы они были золотыми) -->
+<style>
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #C9A961; /* Gold color */
+    cursor: pointer;
+    margin-top: -10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  
+  input[type=range]::-moz-range-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #C9A961;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #E5E7EB; /* Gray track */
+    border-radius: 2px;
+  }
+</style>
+
+<% if false %>
+
+<%= render "shared/header" %>
+
+<section class="py-16 bg-mercedes-light-gray min-h-screen">
+  <div class="container mx-auto px-4 max-w-6xl">
+    
+    <!-- Заголовок страницы -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-serif font-bold text-mercedes-black mb-4">
+        TRADE-IN & КРЕДИТОВАНИЕ
+      </h1>
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+        Выгодные условия обмена вашего текущего автомобиля и специальные программы финансирования нового Mercedes-Benz. 
+        Одобрение за 1 час, минимальный пакет документов, прозрачные условия.
+      </p>
+    </div>
+
+    <!-- Две колонки: Trade-In и Кредит -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+      
+      <!-- Блок TRADE-IN -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200 flex flex-col">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-mercedes-gold/20 rounded-full flex items-center justify-center text-mercedes-gold text-xl mr-4">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-mercedes-black">TRADE-IN</h2>
+        </div>
+        
+        <p class="text-gray-600 mb-6 flex-grow">
+          Обменяйте свой автомобиль на новый Mercedes-Benz с максимальной выгодой. 
+          Мы проводим бесплатную диагностику, оцениваем рыночную стоимость и зачитываем сумму в счет нового авто.
+        </p>
+
+        <div class="space-y-4 mb-6">
+          <h4 class="font-bold text-gray-800 border-b border-gray-200 pb-2">Какие авто принимаем:</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Любые марки и года выпуска (от 2005 г.)</li>
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Состояние: на ходу, после ДТП, с неисправностями</li>
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Кредитные и лизинговые автомобили (с погашением остатка)</li>
+            <li class="flex items-start"><i class="fas fa-check text-mercedes-gold mt-1 mr-3"></i>Коммерческий транспорт и внедорожники</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mt-auto">
+          <p class="text-sm font-medium text-gray-700 mb-2"><i class="fas fa-file-alt text-mercedes-gold mr-2"></i>Документы для оценки:</p>
+          <p class="text-sm text-gray-600">ПТС, СТС, паспорт собственника, сервисная книжка (при наличии), ключи (2 шт.)</p>
+        </div>
+      </div>
+
+      <!-- Блок КРЕДИТ -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-200 flex flex-col">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-mercedes-gold/20 rounded-full flex items-center justify-center text-mercedes-gold text-xl mr-4">
+            <i class="fas fa-percent"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-mercedes-black">АВТОКРЕДИТ</h2>
+        </div>
+
+        <p class="text-gray-600 mb-6 flex-grow">
+          Специальные программы от банков-партнеров с субсидированной ставкой. 
+          Возможность досрочного погашения без комиссий, страхование на льготных условиях.
+        </p>
+
+        <!-- Метрики кредита -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">0.01%</p>
+            <p class="text-xs text-gray-500 mt-1">Ставка от</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">10%</p>
+            <p class="text-xs text-gray-500 mt-1">Первый взнос от</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">7 лет</p>
+            <p class="text-xs text-gray-500 mt-1">Срок кредита</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+            <p class="text-3xl font-bold text-mercedes-gold">1 час</p>
+            <p class="text-xs text-gray-500 mt-1">Срок одобрения</p>
+          </div>
+        </div>
+
+        <div class="mt-auto">
+          <p class="text-sm font-medium text-gray-700 mb-3"><i class="fas fa-building-columns text-mercedes-gold mr-2"></i>Банки-партнеры:</p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Т-Банк</span>
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Сбербанк</span>
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Альфа-Банк</span>
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Банк ВТБ</span>
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Банк ПСБ</span>
+            <span class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:border-mercedes-gold transition-colors cursor-default">Банк Россия</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Блок -->
+    <div class="bg-mercedes-black rounded-2xl p-8 md:p-12 text-center text-white shadow-2xl">
+      <h3 class="text-2xl md:text-3xl font-serif font-bold mb-4">ГОТОВЫ ВЫБРАТЬ АВТОМОБИЛЬ?</h3>
+      <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
+        Осмотрите доступные модели в нашем шоуруме или закажите индивидуальную комплектацию с доставкой. 
+        Рассчитаем кредит или Trade-in прямо на месте.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <%= link_to cars_path, class: "bg-mercedes-gold text-black font-bold py-4 px-8 rounded-lg hover:bg-yellow-600 transition-colors text-lg flex items-center justify-center" do %>
+          <i class="fas fa-car mr-2"></i> АВТО В НАЛИЧИИ
+        <% end %>
+        <%= link_to order_path, class: "border-2 border-white text-white font-bold py-4 px-8 rounded-lg hover:bg-white hover:text-black transition-colors text-lg flex items-center justify-center" do %>
+          <i class="fas fa-truck mr-2"></i> ЗАКАЗАТЬ АВТО
+        <% end %>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<%= render "shared/footer" %>
+
+<% end %>

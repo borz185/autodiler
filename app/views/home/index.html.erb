@@ -1,0 +1,352 @@
+<!-- Header -->
+<!-- Navigation -->
+<%= render "shared/header" %>
+
+<!-- Hero Section -->
+<section class="relative h-[600px] md:h-[700px] overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent z-10"></div>
+  <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&h=700&fit=crop" 
+       alt="Mercedes-Benz" 
+       class="w-full h-full object-cover">
+  
+  <div class="absolute inset-0 z-20 flex items-center">
+    <div class="container mx-auto px-4">
+      <div class="max-w-2xl text-white">
+        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 text-mercedes-gold">
+          Mercedes-Benz S-Class
+        </h2>
+        <p class="text-xl md:text-2xl mb-6 font-light">
+          Роскошь и комфорт нового поколения
+        </p>
+        <p class="text-lg mb-8 text-gray-200">
+          Откройте для себя совершенство немецкого автопрома. 
+          Специальные условия кредитования от 0.01% годовых.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <!-- Кнопка Тест-драйв -->
+          <%= link_to test_drive_path, class: "bg-mercedes-gold text-black px-8 py-4 font-bold text-lg hover:bg-yellow-600 transition-colors duration-300 text-center flex items-center justify-center" do %>
+            <i class="fas fa-calendar-check mr-2"></i> ЗАПИСАТЬСЯ НА ТЕСТ-ДРАЙВ
+          <% end %>
+          <!-- Кнопка Trade-in / Кредит -->
+          <%= link_to finance_path, class: "border-2 border-white text-white px-8 py-4 font-bold text-lg hover:bg-white hover:text-black transition-colors duration-300 text-center flex items-center justify-center" do %>
+            <i class="fas fa-percent mr-2"></i> TRADE-IN / КРЕДИТ
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promotions Carousel -->
+<!-- Promotions Carousel -->
+<section class="py-16 bg-mercedes-light-gray">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <h3 class="text-3xl md:text-4xl font-serif font-bold text-center mb-12 text-mercedes-black">
+      СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ
+    </h3>
+    
+    <div class="relative">
+      <!-- Carousel Container -->
+      <div class="overflow-hidden rounded-2xl shadow-2xl" id="promotions-carousel">
+        <div class="flex transition-transform duration-500" id="carousel-track" style="transform: translateX(0%)">
+          <% if @promotions.any? %>
+            <% @promotions.each do |promo| %>
+              <div class="w-full flex-shrink-0">
+                <div class="bg-white h-full">
+                  <div class="relative h-96 md:h-[500px]">
+                    <% if promo.cover_image.attached? %>
+                      <img src="<%= url_for(promo.cover_image) %>" 
+                          alt="<%= promo.title %>" 
+                          class="w-full h-full object-cover">
+                    <% elsif promo.image_url.present? %>
+                      <img src="<%= promo.image_url %>" 
+                          alt="<%= promo.title %>" 
+                          class="w-full h-full object-cover">
+                    <% else %>
+                      <img src="https://via.placeholder.com/1200x500?text=Mercedes+Promotion" 
+                          alt="<%= promo.title %>" 
+                          class="w-full h-full object-cover">
+                    <% end %>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    
+                    <% if promo.discount_percent.present? %>
+                      <div class="absolute top-6 right-6 bg-mercedes-gold text-black px-6 py-3 font-bold text-xl rounded-lg shadow-lg">
+                        -<%= promo.discount_percent %>%
+                      </div>
+                    <% elsif promo.discount_amount.present? %>
+                      <div class="absolute top-6 right-6 bg-red-600 text-white px-6 py-3 font-bold text-xl rounded-lg shadow-lg">
+                        ВЫГОДА <%= number_to_currency(promo.discount_amount, unit: '₽', separator: ' ', delimiter: ' ', precision: 0) %>
+                      </div>
+                    <% end %>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+                      <span class="inline-block bg-mercedes-gold/90 text-black px-4 py-1 rounded-full text-sm font-bold mb-4">
+                        <%= promo.type_promotion.titleize %>
+                      </span>
+                      <h4 class="text-3xl md:text-4xl font-bold mb-4"><%= promo.title %></h4>
+                      <p class="text-lg text-gray-200 mb-4 max-w-2xl"><%= promo.description %></p>
+                      
+                      <% if promo.start_date && promo.end_date %>
+                        <p class="text-sm text-gray-300">
+                          <i class="far fa-calendar-alt mr-2"></i>
+                          Действует до <%= promo.end_date.strftime("%d.%m.%Y") %>
+                          <% days_left = promo.days_left %>
+                          <% if days_left && days_left <= 7 %>
+                            <span class="text-mercedes-gold font-bold ml-2">(осталось <%= days_left %> дн.)</span>
+                          <% end %>
+                        </p>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="w-full">
+              <div class="bg-white py-20 text-center">
+                <i class="fas fa-tag text-6xl text-gray-300 mb-4"></i>
+                <p class="text-xl text-gray-500">Специальные предложения скоро появятся</p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <% if @promotions.count > 1 %>
+        <button onclick="scrollCarousel(-1)" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-mercedes-gold text-black hover:text-white w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg z-10">
+          <i class="fas fa-chevron-left text-2xl"></i>
+        </button>
+        <button onclick="scrollCarousel(1)" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-mercedes-gold text-black hover:text-white w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg z-10">
+          <i class="fas fa-chevron-right text-2xl"></i>
+        </button>
+        
+        <!-- Carousel Indicators -->
+        <div class="flex justify-center mt-6 space-x-3">
+          <% @promotions.each_with_index do |promo, index| %>
+            <button onclick="goToSlide(<%= index %>)" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-mercedes-gold transition-colors duration-300 <%= 'bg-mercedes-gold' if index == 0 %>" data-index="<%= index %>"></button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- Metrics Section -->
+<section class="py-16 bg-mercedes-black text-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-center">
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2"><%= @stats[:in_stock] %>+</div>
+        <div class="text-sm md:text-base text-gray-300">Авто в наличии</div>
+      </div>
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2"><%= @stats[:on_order] %>+</div>
+        <div class="text-sm md:text-base text-gray-300">Авто под заказ</div>
+      </div>
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2">0.01%</div>
+        <div class="text-sm md:text-base text-gray-300">Кредитование</div>
+      </div>
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2">98%</div>
+        <div class="text-sm md:text-base text-gray-300">Одобрение Trade-in</div>
+      </div>
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2">14 дней</div>
+        <div class="text-sm md:text-base text-gray-300">Срок доставки</div>
+      </div>
+      <div class="p-4">
+        <div class="text-4xl md:text-5xl font-bold text-mercedes-gold mb-2">24/7</div>
+        <div class="text-sm md:text-base text-gray-300">Сервисное обслуживание</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Consultation Form -->
+<section class="py-16 bg-mercedes-light-gray">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-xl p-8 md:p-12">
+      <h3 class="text-3xl font-serif font-bold text-center mb-8">
+        ПОЛУЧИТЬ КОНСУЛЬТАЦИЮ
+      </h3>
+      <p class="text-center text-gray-600 mb-8">
+        Оставьте свои контакты, и наш менеджер перезвонит вам в течение 15 минут
+      </p>
+      
+      <form id="consultation-form" class="space-y-6">
+        <div>
+          <label class="block text-gray-700 font-medium mb-2" for="consultation_phone">
+            <i class="fas fa-phone text-mercedes-gold mr-2"></i>Номер телефона
+          </label>
+          <input type="tel" 
+                 id="consultation_phone" 
+                 placeholder="+7 (___) ___-__-__" 
+                 class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors"
+                 required>
+        </div>
+        
+        <div>
+          <label class="block text-gray-700 font-medium mb-2" for="consultation_name">
+            <i class="fas fa-user text-mercedes-gold mr-2"></i>Ваше имя
+          </label>
+          <input type="text" 
+                 id="consultation_name" 
+                 placeholder="Введите ваше имя" 
+                 class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors"
+                 required>
+        </div>
+        
+        <button type="submit" 
+                class="w-full bg-mercedes-gold text-black font-bold py-4 text-lg hover:bg-yellow-600 transition-colors duration-300">
+          <i class="fas fa-redo mr-2"></i>ПЕРЕЗВОНИТЕ МНЕ
+        </button>
+        
+        <p class="text-xs text-gray-500 text-center">
+          Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Advantages Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <h3 class="text-3xl md:text-4xl font-serif font-bold text-center mb-12">
+      НАШИ ПРЕИМУЩЕСТВА
+    </h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-percent"></i></div>
+        <h4 class="text-xl font-bold mb-2">Выгодный кредит</h4>
+        <p class="text-gray-600">От 0.01% годовых. Одобрение за 1 час</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-tools"></i></div>
+        <h4 class="text-xl font-bold mb-2">Сервис в подарок</h4>
+        <p class="text-gray-600">3 года бесплатного обслуживания</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-exchange-alt"></i></div>
+        <h4 class="text-xl font-bold mb-2">Trade-In</h4>
+        <p class="text-gray-600">Выгодный обмен вашего авто</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-shield-alt"></i></div>
+        <h4 class="text-xl font-bold mb-2">Расширенная гарантия</h4>
+        <p class="text-gray-600">До 7 лет + КАСКО в подарок</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-car"></i></div>
+        <h4 class="text-xl font-bold mb-2">Большой склад</h4>
+        <p class="text-gray-600">Более 150 мест авто под продажу и сервис</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-gift"></i></div>
+        <h4 class="text-xl font-bold mb-2">Подарки</h4>
+        <p class="text-gray-600">Полный бак бензина и аксессуары</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-check-circle"></i></div>
+        <h4 class="text-xl font-bold mb-2">Одобрение 93%</h4>
+        <p class="text-gray-600">Высокий процент одобрения кредитов</p>
+      </div>
+      <div class="text-center p-6 border-2 border-gray-200 rounded-lg hover:border-mercedes-gold transition-colors duration-300">
+        <div class="text-mercedes-gold text-5xl mb-4"><i class="fas fa-clock"></i></div>
+        <h4 class="text-xl font-bold mb-2">Быстрая доставка</h4>
+        <p class="text-gray-600">От 14 дней под заказ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<%= render "shared/footer" %>
+
+<script>
+  // Обработка формы консультации
+  document.getElementById('consultation-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const requestData = {
+      request: {
+        request_type: 'consultation',
+        name: document.getElementById('consultation_name').value,
+        phone: document.getElementById('consultation_phone').value
+      }
+    };
+    
+    fetch('/requests', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify(requestData)
+    })
+    .then(response => response.json())
+    .then(result => {
+      if (result.success) {
+        alert('✅ ' + result.message);
+        this.reset();
+      } else {
+        alert('❌ Ошибка: ' + (result.errors ? result.errors.join(', ') : 'Неизвестная ошибка'));
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('❌ Произошла ошибка при отправке заявки');
+    });
+  });
+</script>
+
+<!-- Carousel JavaScript -->
+<script>
+  let currentSlide = 0;
+  const totalSlides = <%= @promotions.count %>;
+  
+  function updateCarousel() {
+    const track = document.getElementById('carousel-track');
+    if (track) {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      // Update dots
+      document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.add('bg-mercedes-gold');
+          dot.classList.remove('bg-gray-300');
+        } else {
+          dot.classList.remove('bg-mercedes-gold');
+          dot.classList.add('bg-gray-300');
+        }
+      });
+    }
+  }
+  
+  function scrollCarousel(direction) {
+    currentSlide += direction;
+    
+    if (currentSlide < 0) {
+      currentSlide = totalSlides - 1;
+    } else if (currentSlide >= totalSlides) {
+      currentSlide = 0;
+    }
+    
+    updateCarousel();
+  }
+  
+  function goToSlide(index) {
+    currentSlide = index;
+    updateCarousel();
+  }
+  
+  // Auto-scroll every 6 seconds (only if more than 1 slide)
+  <% if @promotions.count > 1 %>
+  setInterval(() => {
+    scrollCarousel(1);
+  }, 6000);
+  <% end %>
+</script>

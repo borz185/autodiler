@@ -1,0 +1,28 @@
+<header class="bg-mercedes-black text-white py-4">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center">
+      <div class="flex items-center">
+        <h1 class="text-2xl md:text-3xl font-serif font-bold text-mercedes-gold">
+          Mercedes <span class="text-white">|</span> <span class="text-2xl">AUTO-SEV</span>
+        </h1>
+      </div>
+      <div class="text-right text-sm md:text-base">
+        <p class="text-gray-300"><i class="fas fa-map-marker-alt text-mercedes-gold mr-2"></i>г. Севастополь, ул. Вакуленчука, 47</p>
+        <p class="text-mercedes-gold font-semibold mt-1"><i class="fas fa-phone mr-2"></i>+7 (978) 707-97-97</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bg-mercedes-gray border-y border-gray-700">
+  <div class="container mx-auto px-4">
+    <ul class="flex flex-wrap justify-center md:justify-start space-x-4 md:space-x-8 py-4 text-sm md:text-base">
+      <li><%= link_to "ГЛАВНАЯ", root_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+      <li><%= link_to "АВТО В НАЛИЧИИ", cars_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+      <li><%= link_to "ЗАКАЗАТЬ АВТО", order_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+      <li><%= link_to "ТЕСТ-ДРАЙВ", test_drive_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+      <li><%= link_to "СЕРВИС", service_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+      <li><%= link_to "TRADE-IN | КРЕДИТ", finance_path, class: "text-white hover:text-mercedes-gold transition-colors font-medium" %></li>
+    </ul>
+  </div>
+</nav>

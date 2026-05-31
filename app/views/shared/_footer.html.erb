@@ -1,0 +1,44 @@
+<footer class="bg-mercedes-black text-white pt-16 pb-8 mt-auto">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div>
+        <h4 class="text-2xl font-serif font-bold text-mercedes-gold mb-4">Mercedes | AUTO-SEV</h4>
+        <p class="text-gray-400 mb-4">Официальный дилер Mercedes-Benz в Севастополе.</p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-2xl text-gray-400 hover:text-mercedes-gold"><i class="fab fa-vk"></i></a>
+          <a href="#" class="text-2xl text-gray-400 hover:text-mercedes-gold"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="text-2xl text-gray-400 hover:text-mercedes-gold"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4">Быстрые ссылки</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><%= link_to "Автомобили в наличии", cars_path, class: "hover:text-mercedes-gold" %></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Заказать автомобиль</a></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Тест-драйв</a></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Сервисный центр</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4">Услуги</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-mercedes-gold">Продажа автомобилей</a></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Trade-in</a></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Кредит и лизинг</a></li>
+          <li><a href="#" class="hover:text-mercedes-gold">Страхование</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4">Контакты</h4>
+        <ul class="space-y-3 text-gray-400">
+          <li class="flex items-start"><i class="fas fa-map-marker-alt text-mercedes-gold mt-1 mr-3"></i><span>г. Севастополь, ул. Вакуленчука, 47</span></li>
+          <li class="flex items-center"><i class="fas fa-phone text-mercedes-gold mr-3"></i><span class="text-mercedes-gold font-semibold">+7 (978) 707-97-97</span></li>
+          <li class="flex items-center"><i class="fas fa-clock text-mercedes-gold mr-3"></i><span>Ежедневно с 9:00 до 20:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+      © <%= Date.current.year %> Mercedes | AUTO-SEV. Все права защищены.
+    </div>
+  </div>
+</footer>

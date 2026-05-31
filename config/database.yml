@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: localhost
+  port: 5432
+  username: postgres
+  password: vova
+
+development:
+  <<: *default
+  database: mercedes_auto_sev_dev
+
+test:
+  <<: *default
+  database: mercedes_auto_sev_test
+
+production:
+  <<: *default
+  database: mercedes_auto_sev_prod

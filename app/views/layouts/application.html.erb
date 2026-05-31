@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mercedes | AUTO-SEV</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'mercedes-black': '#000000',
+              'mercedes-gold': '#C9A961',
+              'mercedes-gray': '#1A1A1A',
+              'mercedes-light-gray': '#F5F5F5',
+            },
+            fontFamily: {
+              'serif': ['Playfair Display', 'serif'],
+              'sans': ['Roboto', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="font-sans bg-white text-black">
+    <%= yield %>
+    <script>
+      function initCarGalleries() {
+        document.querySelectorAll('[data-car-gallery]').forEach(gallery => {
+          if (gallery.dataset.initialized) return;
+          gallery.dataset.initialized = "true";
+
+          const track = gallery.querySelector('[data-gallery-track]');
+          const slides = track ? Array.from(track.children) : [];
+          const prevBtn = gallery.querySelector('[data-gallery-prev]');
+          const nextBtn = gallery.querySelector('[data-gallery-next]');
+          
+          if (slides.length <= 1) {
+            if(prevBtn) prevBtn.style.display = 'none';
+            if(nextBtn) nextBtn.style.display = 'none';
+            return;
+          }
+
+          let current = 0;
+
+          function goTo(index) {
+            current = index;
+            track.style.transform = `translateX(-${current * 100}%)`;
+          }
+
+          if(prevBtn) prevBtn.addEventListener('click', () => goTo(current > 0 ? current - 1 : slides.length - 1));
+          if(nextBtn) nextBtn.addEventListener('click', () => goTo(current < slides.length - 1 ? current + 1 : 0));
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initCarGalleries);
+      document.addEventListener('turbo:load', initCarGalleries);
+    </script>
+  </body>
+</html>
