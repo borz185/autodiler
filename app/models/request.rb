@@ -29,10 +29,28 @@ class Request < ApplicationRecord
     other: 'other'                 # Другое
   }.freeze
 
+  
+  # Статусы заявок
+  STATUS_TYPES = {
+    new: 'new',              # Новая
+    processed: 'processed',  # В обработке
+    completed: 'completed',  # Выполнена
+    rejected: 'rejected'     # Отклонена
+  }.freeze
+
   # Валидации
   validates :request_type, presence: true, inclusion: { in: REQUEST_TYPES.values }
   validates :name, presence: true
-  validates :phone, presence: true
+    validates :phone, presence: true, format: {
+    with: /\A(\+7|8)\s?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\z|\A\+?\d{10,15}\z/,
+    message: "должен быть в формате +7 (999) 123-45-67 или 89991234567"
+  }
+
+  validates :email, format: {
+    with: /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i,
+    message: "должен быть в формате name@example.com",
+    allow_blank: true
+  }
   
   # Валидации для конкретных типов
   validates :car_id, presence: true, if: -> { request_type == 'test_drive' }
@@ -55,11 +73,21 @@ class Request < ApplicationRecord
     end
   end
 
+  def status_label
+    case status
+    when 'new' then 'Новая'
+    when 'processed' then 'В обработке'
+    when 'completed' then 'Выполнена'
+    when 'rejected' then 'Отклонена'
+    else 'Неизвестно'
+    end
+  end
+
   def purchase_intent_label
     return nil unless purchase_intent
     case purchase_intent
     when 'buy' then 'Купить (в наличии)'
-    when 'order' then 'Заказать (под заказ)'
+    when 'order' then 'Заказать'
     when 'trade_in' then 'Trade-in'
     when 'credit' then 'Кредит'
     else purchase_intent

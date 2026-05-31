@@ -1,0 +1,49 @@
+<div id="addCarModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" data-modal-backdrop>
+  <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-6 border-b pb-4">
+        <h2 class="text-2xl font-bold text-gray-900">➕ Добавить автомобиль</h2>
+        <button onclick="closeModal('addCarModal')" class="text-gray-400 hover:text-red-500 text-3xl transition-colors">&times;</button>
+      </div>
+
+      <%= form_with url: admin_cars_path, local: true, html: { multipart: true, class: "space-y-4", method: :post } do |f| %>
+        <% if @car.errors.any? %>
+          <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <h4 class="font-bold">❌ Ошибки:</h4>
+            <ul class="list-disc list-inside text-sm"><%= @car.errors.full_messages.each { |msg| %><li><%= msg %></li><% } %></ul>
+          </div>
+        <% end %>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div><%= f.label :brand, "Марка", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_field :brand, required: true, class: "w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" %></div>
+          <div><%= f.label :model, "Модель", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_field :model, required: true, class: "w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" %></div>
+          <div><%= f.label :year, "Год", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :year, min: 1990, max: 2030, value: Date.today.year, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :body_type, "Тип кузова", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :body_type, ['седан', 'внедорожник', 'кроссовер', 'купе', 'кабриолет', 'универсал'], { prompt: 'Выберите...' }, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :engine_volume, "Объём двигателя (л)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :engine_volume, step: 0.1, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :horsepower, "Мощность (л.с.)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :horsepower, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :fuel_type, "Тип топлива", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :fuel_type, ['бензин', 'дизель', 'гибрид', 'электро'], { prompt: 'Выберите...' }, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :transmission, "Коробка", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :transmission, ['автомат', 'механика', 'робот', 'вариатор'], { prompt: 'Выберите...' }, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :drive_type, "Привод", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :drive_type, ['передний', 'задний', 'полный'], { prompt: 'Выберите...' }, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :color, "Цвет", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_field :color, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :vin, "VIN", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_field :vin, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :price, "Цена (₽)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :price, required: true, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :discount_price, "Цена со скидкой (₽)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :discount_price, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :availability, "Наличие", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :availability, ['в_наличии', 'под_заказ'], {}, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+        </div>
+
+        <div><%= f.label :description, "Описание", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_area :description, rows: 3, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+
+        <div>
+          <%= f.label :images, "Фотографии", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.file_field :images, multiple: true, class: "w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" %>
+          <p class="text-xs text-gray-500 mt-1">Можно выбрать несколько файлов</p>
+        </div>
+
+        <div class="flex gap-4 pt-4 border-t">
+          <%= f.submit "💾 Сохранить автомобиль", class: "flex-1 bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer" %>
+          <button type="button" onclick="closeModal('addCarModal')" class="flex-1 bg-gray-200 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-300 transition-colors">Отмена</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

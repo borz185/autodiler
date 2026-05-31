@@ -14,16 +14,33 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <!-- Фото галерея детальной страницы -->
       <div class="relative rounded-2xl overflow-hidden shadow-xl bg-gray-100" data-car-gallery>
-        <div class="flex transition-transform duration-500" data-gallery-track>
+        <!-- Карусель фотографий -->
+        <div class="relative bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
           <% if @car.images.attached? %>
-            <% @car.images.each do |img| %>
-              <div class="w-full flex-shrink-0">
-                <img src="<%= url_for(img) %>" alt="<%= @car.model %>" class="w-full h-[400px] md:h-[500px] object-cover">
-              </div>
+            <div id="carCarousel" class="carousel relative">
+              <% @car.images.each_with_index do |image, index| %>
+                <div class="carousel-item <%= 'active' if index == 0 %> <%= 'hidden' unless index == 0 %>">
+                  <%= image_tag url_for(image), class: "w-full h-[400px] md:h-[500px] object-cover", alt: "#{@car.brand} #{@car.model} фото #{index + 1}" %>
+                </div>
+              <% end %>
+            </div>
+            
+            <!-- Кнопки навигации -->
+            <% if @car.images.count > 1 %>
+              <button onclick="prevSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all">
+                <i class="fas fa-chevron-left text-xl"></i>
+              </button>
+              <button onclick="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all">
+                <i class="fas fa-chevron-right text-xl"></i>
+              </button>
             <% end %>
           <% else %>
-            <div class="w-full flex-shrink-0">
-              <img src="https://via.placeholder.com/800x600?text=Mercedes" alt="<%= @car.model %>" class="w-full h-[400px] md:h-[500px] object-cover">
+            <!-- Заглушка если нет фото -->
+            <div class="w-full h-[400px] md:h-[500px] bg-gray-200 flex items-center justify-center">
+              <div class="text-center text-gray-400">
+                <i class="fas fa-car text-6xl mb-4"></i>
+                <p class="text-lg">Фотографии отсутствуют</p>
+              </div>
             </div>
           <% end %>
         </div>
@@ -180,8 +197,11 @@
         <div>
           <label class="block text-xs font-medium text-gray-700 mb-1">Телефон *</label>
           <input type="tel" id="phone_field" name="request[phone]" required 
-                 placeholder="+7..."
-                 class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
+                pattern="^(\+7|8)\s?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}$|^\+?\d{10,15}$"
+                placeholder="+7 (999) 123-45-67"
+                class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm"
+                oninput="this.setCustomValidity(''); validatePhone(this)">
+          <p class="text-xs text-gray-500 mt-1">Пример: +7 (999) 123-45-67</p>
         </div>
       </div>
       
@@ -189,16 +209,10 @@
       <div>
         <label class="block text-xs font-medium text-gray-700 mb-1">Email</label>
         <input type="email" id="email_field" name="request[email]" 
-               placeholder="example@mail.ru"
-               class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
-      </div>
-      
-      <!-- Комментарий -->
-      <div>
-        <label class="block text-xs font-medium text-gray-700 mb-1">Комментарий</label>
-        <textarea id="message_field" name="request[message]" rows="2" 
-                  placeholder="Пожелания..."
-                  class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm resize-none"></textarea>
+              pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+              placeholder="vova@gmail.com"
+              class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-mercedes-gold focus:outline-none transition-colors text-sm">
+        <p class="text-xs text-gray-500 mt-1">Пример: name@gmail.com (обязательно укажите .com, .ru и т.д.)</p>
       </div>
       
       <button type="submit" class="w-full bg-mercedes-gold text-black font-bold py-3 rounded-lg hover:bg-yellow-600 transition-colors shadow-lg text-sm">
@@ -214,58 +228,30 @@
 
 <script>
   const modalConfig = {
-    'buy': { 
-      title: 'Покупка автомобиля', 
-      icon: 'fa-shopping-cart',
-      type: 'purchase',
-      intent: 'buy'
-    },
-    'order': { 
-      title: 'Заказ автомобиля', 
-      icon: 'fa-truck',
-      type: 'purchase',
-      intent: 'order'
-    },
-    'trade_in': { 
-      title: 'Trade-in', 
-      icon: 'fa-exchange-alt',
-      type: 'purchase',
-      intent: 'trade_in'
-    },
-    'credit': { 
-      title: 'Оформление кредита', 
-      icon: 'fa-percent',
-      type: 'purchase',
-      intent: 'credit'
-    }
+    'buy': { title: 'Покупка автомобиля', icon: 'fa-shopping-cart', type: 'purchase', intent: 'buy' },
+    'order': { title: 'Заказ автомобиля', icon: 'fa-truck', type: 'purchase', intent: 'order' },
+    'trade_in': { title: 'Trade-in', icon: 'fa-exchange-alt', type: 'purchase', intent: 'trade_in' },
+    'credit': { title: 'Оформление кредита', icon: 'fa-percent', type: 'purchase', intent: 'credit' }
   };
 
   function openModal(type, carId, carModel) {
     const modal = document.getElementById('requestModal');
     const config = modalConfig[type];
+    if (!config) return;
     
-    if (!config) {
-      console.error('Modal config not found for type:', type);
-      return;
-    }
-    
-    // Устанавливаем данные
     document.getElementById('request_type_field').value = config.type;
     document.getElementById('car_id_field').value = carId;
     document.getElementById('purchase_intent_field').value = config.intent;
     document.getElementById('car_model_display').value = carModel;
     
-    // Устанавливаем заголовок и иконку
     document.getElementById('modalTitle').textContent = config.title;
     document.getElementById('modalIcon').innerHTML = `<i class="fas ${config.icon}"></i>`;
     
-    // Очищаем форму
+    // Очищаем только существующие поля
     document.getElementById('name_field').value = '';
     document.getElementById('phone_field').value = '';
     document.getElementById('email_field').value = '';
-    document.getElementById('message_field').value = '';
     
-    // Показываем модалку
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
@@ -273,6 +259,7 @@
   function closeModal() {
     document.getElementById('requestModal').classList.add('hidden');
     document.body.style.overflow = '';
+    document.getElementById('requestForm').reset(); // Сброс формы
   }
   
   document.getElementById('requestModal').addEventListener('click', function(e) {
@@ -293,21 +280,12 @@
         purchase_intent: document.getElementById('purchase_intent_field').value,
         name: document.getElementById('name_field').value,
         phone: document.getElementById('phone_field').value,
-        email: document.getElementById('email_field').value,
-        message: document.getElementById('message_field').value
+        email: document.getElementById('email_field').value
       }
     };
     
-    if (!requestData.request.request_type) {
-      alert('❌ Ошибка: не указан тип заявки');
-      return;
-    }
-    if (!requestData.request.name) {
-      alert('❌ Ошибка: введите имя');
-      return;
-    }
-    if (!requestData.request.phone) {
-      alert('❌ Ошибка: введите телефон');
+    if (!requestData.request.name || !requestData.request.phone) {
+      alert('❌ Заполните имя и телефон');
       return;
     }
     
@@ -330,8 +308,44 @@
     })
     .catch(error => {
       console.error('Error:', error);
-      alert('❌ Произошла ошибка при отправке заявки');
+      alert('❌ Ошибка отправки');
     });
+  });
+</script>
+
+<!-- JavaScript для карусели -->
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.carousel-item');
+  
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.add('hidden');
+      slide.classList.remove('active');
+      if (i === index) {
+        slide.classList.remove('hidden');
+        slide.classList.add('active');
+      }
+    });
+  }
+  
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+  
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+  
+  // Автопрокрутка (опционально, каждые 5 секунд)
+  setInterval(nextSlide, 5000);
+  
+  // Клавиши стрелок
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'ArrowRight') nextSlide();
   });
 </script>
 

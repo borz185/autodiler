@@ -1,0 +1,53 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-3xl font-bold text-gray-900">Акции и спецпредложения</h1>
+</div>
+
+<div class="bg-white rounded-xl shadow overflow-hidden border border-gray-200">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Название</th>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Скидка</th>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Даты</th>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Статус</th>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Порядок</th>
+        <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider"></th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      <% @promotions.each do |promo| %>
+        <tr class="hover:bg-gray-50 transition-colors">
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="text-sm font-bold text-gray-900"><%= promo.title %></div>
+            <div class="text-xs text-gray-500 capitalize"><%= promo.type_promotion %></div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <% if promo.discount_percent %>
+              <span class="px-2 py-1 text-xs font-bold text-red-700 bg-red-100 rounded-full">-<%= promo.discount_percent %>%</span>
+            <% elsif promo.discount_amount %>
+              <span class="px-2 py-1 text-xs font-bold text-green-700 bg-green-100 rounded-full">-<%= number_to_currency(promo.discount_amount, unit: '₽') %></span>
+            <% else %>
+              <span class="text-gray-400">-</span>
+            <% end %>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <%= promo.start_date.strftime("%d.%m") %> — <%= promo.end_date.strftime("%d.%m") %>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <% if promo.is_active %>
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Активна</span>
+            <% else %>
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Неактивна</span>
+            <% end %>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <%= promo.position %>
+          </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+            <%= link_to "Редактировать", edit_admin_promotion_path(promo), class: "text-indigo-600 hover:text-indigo-900 font-bold bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-lg transition-colors" %>
+            </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

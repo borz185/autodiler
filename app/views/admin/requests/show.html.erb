@@ -1,0 +1,82 @@
+<div class="max-w-4xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Заявка #<%= @request.id %></h1>
+    <%= link_to "← Назад к списку", admin_requests_path, class: "text-gray-600 hover:text-gray-900 font-medium flex items-center gap-2 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg transition-colors" %>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow space-y-6">
+    <!-- Основная информация -->
+    <div class="border-b pb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Основная информация</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><span class="text-sm text-gray-500">Дата создания:</span><p class="font-medium"><%= @request.created_at.strftime("%d.%m.%Y %H:%M") %></p></div>
+        <div><span class="text-sm text-gray-500">Тип заявки:</span><p class="font-medium"><%= @request.type_label %></p></div>
+        <% if @request.purchase_intent.present? %>
+          <div><span class="text-sm text-gray-500">Намерение:</span><p class="font-medium"><%= @request.purchase_intent_label %></p></div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Данные клиента -->
+    <div class="border-b pb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Данные клиента</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><span class="text-sm text-gray-500">Имя:</span><p class="font-medium text-lg"><%= @request.name %></p></div>
+        <div><span class="text-sm text-gray-500">Телефон:</span><p class="font-medium text-lg"><%= @request.phone %></p></div>
+        <% if @request.email.present? %>
+          <div><span class="text-sm text-gray-500">Email:</span><p class="font-medium"><%= @request.email %></p></div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Детали по типу -->
+    <div class="p-4 rounded-lg 
+      <%= @request.request_type == 'purchase' ? 'bg-blue-50' : @request.request_type == 'test_drive' ? 'bg-green-50' : @request.request_type == 'service' ? 'bg-orange-50' : 'bg-purple-50' %>">
+      <h2 class="text-xl font-bold mb-4 
+        <%= @request.request_type == 'purchase' ? 'text-blue-800' : @request.request_type == 'test_drive' ? 'text-green-800' : @request.request_type == 'service' ? 'text-orange-800' : 'text-purple-800' %>">
+        Детали заявки
+      </h2>
+      <% case @request.request_type %>
+      <% when 'purchase' %>
+        <% if @request.car %>
+          <p class="font-semibold text-lg"><%= @request.car.brand %> <%= @request.car.model %> (<%= @request.car.year %>)</p>
+          <p class="text-gray-600 mt-1">Цена: <%= number_to_currency(@request.car.price, unit: '₽') %></p>
+        <% end %>
+        <p class="mt-3 font-medium text-indigo-700">Намерение: <%= @request.purchase_intent_label %></p>
+      <% when 'test_drive' %>
+        <p class="font-semibold"><%= @request.car&.model || @request.car_model_text || 'Не указано' %></p>
+        <div class="flex flex-wrap gap-6 mt-2">
+          <p>📅 Дата: <span class="font-medium"><%= @request.appointment_date %></span></p>
+          <p>⏰ Время: <span class="font-medium"><%= @request.appointment_time %></span></p>
+        </div>
+      <% when 'service' %>
+        <p class="font-semibold">Авто: <%= @request.car_model_text || 'Не указано' %></p>
+        <p class="mt-1">Вид работ: <span class="font-medium bg-orange-100 px-2 py-1 rounded text-orange-800"><%= @request.service_type_label || 'Не указано' %></span></p>
+      <% when 'consultation' %>
+        <p class="text-gray-600">Клиент запросил обратный звонок для консультации.</p>
+      <% end %>
+    </div>
+
+    <% if @request.message.present? %>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h3 class="font-bold text-gray-700 mb-1">Сообщение / Пожелания</h3>
+        <p class="text-gray-600 whitespace-pre-wrap"><%= @request.message %></p>
+      </div>
+    <% end %>
+
+    <!-- Изменение статуса -->
+    <div class="border-t pt-6">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Управление статусом</h2>
+      <%= form_with model: [:admin, @request], method: :patch, local: true, class: "flex flex-col md:flex-row gap-4 items-end" do |f| %>
+        <div class="flex-1 w-full">
+          <%= f.label :status, "Текущий статус", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.select :status, [['Новая', 'new'], ['В обработке', 'processed'], ['Выполнена', 'completed'], ['Отклонена', 'rejected']], {}, class: "w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 p-2" %>
+        </div>
+        <div class="flex gap-3 w-full md:w-auto">
+          <%= f.submit "💾 Сохранить статус", class: "flex-1 md:flex-none bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer" %>
+          <%= link_to "Отмена", admin_requests_path, class: "flex-1 md:flex-none bg-gray-200 text-gray-700 font-bold py-2 px-6 rounded-lg hover:bg-gray-300 text-center transition-colors" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<h1 class="text-3xl font-bold mb-8">Обзор системы</h1>
+
+<!-- 📊 Статистика -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+  <div class="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
+    <p class="text-gray-500 text-sm">Всего заявок</p>
+    <p class="text-3xl font-bold"><%= @total_requests %></p>
+  </div>
+  <div class="bg-white p-6 rounded-lg shadow border-l-4 border-red-500">
+    <p class="text-gray-500 text-sm">Новые заявки</p>
+    <p class="text-3xl font-bold text-red-600"><%= @new_requests %></p>
+  </div>
+  <div class="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
+    <p class="text-gray-500 text-sm">Всего авто</p>
+    <p class="text-3xl font-bold"><%= @total_cars %></p>
+  </div>
+  <div class="bg-white p-6 rounded-lg shadow border-l-4 border-yellow-500">
+    <p class="text-gray-500 text-sm">В наличии</p>
+    <p class="text-3xl font-bold"><%= @cars_available %></p>
+  </div>
+</div>
+
+<!-- ➕ Кнопки быстрого добавления -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+  <button onclick="openModal('addCarModal')" 
+          class="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center justify-center gap-3">
+    <i class="fas fa-car text-2xl"></i>
+    <div class="text-left">
+      <div class="text-lg">Добавить автомобиль</div>
+      <div class="text-xs opacity-80">Заполнить карточку нового авто</div>
+    </div>
+  </button>
+
+  <button onclick="openModal('addPromoModal')" 
+          class="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center justify-center gap-3">
+    <i class="fas fa-percent text-2xl"></i>
+    <div class="text-left">
+      <div class="text-lg">Добавить акцию</div>
+      <div class="text-xs opacity-80">Создать спецпредложение</div>
+    </div>
+  </button>
+</div>
+
+<!-- 🪟 Модальные окна -->
+<%= render "admin/cars/form_modal" %>
+<%= render "admin/promotions/form_modal" %>
+
+<!-- ⚡ JavaScript -->
+<script>
+  function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-modal-backdrop]').forEach(el => {
+    el.addEventListener('click', e => {
+      if(e.target === e.currentTarget) closeModal(e.currentTarget.id);
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      document.querySelectorAll('[data-modal-backdrop]:not(.hidden)').forEach(el => closeModal(el.id));
+    }
+  });
+</script>

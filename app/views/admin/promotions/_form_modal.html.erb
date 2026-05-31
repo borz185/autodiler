@@ -1,0 +1,55 @@
+<div id="addPromoModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" data-modal-backdrop>
+  <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-6 border-b pb-4">
+        <h2 class="text-2xl font-bold text-gray-900">➕ Добавить акцию</h2>
+        <button onclick="closeModal('addPromoModal')" class="text-gray-400 hover:text-red-500 text-3xl transition-colors">&times;</button>
+      </div>
+
+      <%= form_with url: admin_promotions_path, local: true, html: { multipart: true, class: "space-y-4", method: :post } do |f| %>
+        <% if @promotion.errors.any? %>
+          <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <h4 class="font-bold">❌ Ошибки:</h4>
+            <ul class="list-disc list-inside text-sm"><%= @promotion.errors.full_messages.each { |msg| %><li><%= msg %></li><% } %></ul>
+          </div>
+        <% end %>
+
+        <div><%= f.label :title, "Заголовок *", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_field :title, required: true, class: "w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" %></div>
+        <div><%= f.label :description, "Описание", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.text_area :description, rows: 3, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div><%= f.label :discount_percent, "Скидка (%)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :discount_percent, min: 0, max: 100, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :discount_amount, "Выгода (₽)", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :discount_amount, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div><%= f.label :start_date, "Дата начала", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.date_field :start_date, value: Date.today, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :end_date, "Дата окончания", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.date_field :end_date, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div><%= f.label :type_promotion, "Тип акции", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.select :type_promotion, ['акция', 'выгодное_предложение', 'новинка', 'спецпредложение'], { prompt: 'Выберите...' }, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+          <div><%= f.label :position, "Порядок отображения", class: "block text-sm font-medium text-gray-700 mb-1" %><%= f.number_field :position, value: 1, min: 1, class: "w-full border-gray-300 rounded-md shadow-sm" %></div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <%= f.check_box :is_active, class: "rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" %>
+          <%= f.label :is_active, "Активна", class: "text-sm font-medium text-gray-700" %>
+        </div>
+
+        <div>
+          <%= f.label :cover_image, "Обложка акции", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.file_field :cover_image, accept: "image/*", class: "w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" %>
+          <% if @promotion.cover_image.attached? %>
+            <p class="text-xs text-green-600 mt-1">✅ Текущее фото загружено</p>
+          <% end %>
+        </div>
+
+        <div class="flex gap-4 pt-4 border-t">
+          <%= f.submit "💾 Сохранить акцию", class: "flex-1 bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer" %>
+          <button type="button" onclick="closeModal('addPromoModal')" class="flex-1 bg-gray-200 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-300 transition-colors">Отмена</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
